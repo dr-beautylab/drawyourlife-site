@@ -55,7 +55,7 @@ body{background:#ddd;display:flex;justify-content:center;font-family:'Pretendard
   .pz-brand p{font-family:var(--latin);font-size:clamp(9.5px,2.45cqw,17px);white-space:nowrap;
            letter-spacing:.04em;color:#4A403C;margin-top:8px}
 
-  /* ---- 패키지 구성: LIFE ⊃ YOUR ⊃ DRAW ---- */
+  /* ---- (이전) 포함 관계 구성도 ---- */
   .pz-pkg{display:grid;grid-template-columns:68px 68px 68px 1fr;gap:0 14px;margin-bottom:34px}
   .pz-rail{display:flex;flex-direction:column;align-items:center;justify-content:center;
         text-align:center;padding:14px 4px;border-radius:2px}
@@ -68,6 +68,22 @@ body{background:#ddd;display:flex;justify-content:center;font-family:'Pretendard
   .pz-cell + .pz-cell{border-top:1px solid #D9CFC9}
   .pz-cell ul{list-style:none}
   .pz-cell li{font-size:13.5px;line-height:1.85;color:#3A312D;text-align:center}
+
+  /* ---- 구성: 퍼스널컬러 진단 + (메이크업 수업 또는 골격·패션 AI 분석) ---- */
+  .pk{margin-bottom:34px}
+  .pk-box{border-radius:12px;padding:18px 12px 16px;text-align:center}
+  .pk-base{background:var(--draw)}
+  .pk-a{background:var(--your)}
+  .pk-b{background:var(--life)}
+  .pk-box h4{font-size:15px;font-weight:700;line-height:1.4;margin-bottom:3px}
+  .pk-box .pk-sub{font-size:12px;color:var(--soft);margin-bottom:10px}
+  .pk-box ul{list-style:none}
+  .pk-box li{font-size:13.5px;line-height:1.85;color:#3A312D}
+  .pk-box .pz-nb{display:inline-block;white-space:nowrap}
+  .pk-plus{text-align:center;font-size:13px;font-weight:700;color:var(--acc);margin:16px 0 12px;line-height:1.5}
+  .pk-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+  .pk-pick li{font-size:13px}
+  .pz-grp-ko{font-family:var(--body);font-size:13px;letter-spacing:0;line-height:1.45}
 
   .pz-ab{display:grid;grid-template-columns:1fr 46px 1fr;gap:0 10px;align-items:start}
   .pz-ab h4{font-size:14.5px;font-weight:700;text-align:center;margin-bottom:9px}
@@ -141,6 +157,9 @@ body{background:#ddd;display:flex;justify-content:center;font-family:'Pretendard
     .pz-rail span{font-size:8px;margin-top:4px;line-height:1.3;letter-spacing:-.01em}
     .pz-cell{padding:10px 0 14px}
     .pz-ab{grid-template-columns:1fr;gap:14px}
+    .pk-pick{grid-template-columns:1fr;gap:10px}
+    .pk-box{padding:16px 10px 14px}
+    .pz-grp-ko{font-size:11px}
     .pz-ab .pz-or{padding:2px 0}
     .pz-opt-row{flex-direction:column;gap:4px}
     .pz-opt-row .pz-price{align-self:flex-end}
@@ -415,12 +434,10 @@ body{background:#ddd;display:flex;justify-content:center;font-family:'Pretendard
   </div>
 
   <!-- 패키지 구성 -->
-  <div class="pz-pkg">
-    <div class="pz-rail pz-r-life"><b>LIFE</b></div>
-    <div class="pz-rail pz-r-your"><b>YOUR</b></div>
-    <div class="pz-rail pz-r-draw"><b>DRAW</b></div>
-
-    <div class="pz-cell pz-c-draw">
+  <div class="pk">
+    <div class="pk-box pk-base">
+      <h4>퍼스널컬러 진단</h4>
+      <div class="pk-sub">내 색을 고르는 50분</div>
       <ul>
         <li>고객 맞춤 사전 상담</li>
         <li><span class="pz-nb">퍼스널컬러 3요소 신체색</span> <span class="pz-nb">(피부/눈동자/헤어컬러) 체크</span></li>
@@ -430,30 +447,28 @@ body{background:#ddd;display:flex;justify-content:center;font-family:'Pretendard
         <li><span class="pz-nb">자체 제작 진단결과지 +</span> <span class="pz-nb">쇼핑 참고용 컬러 카드 제공</span></li>
       </ul>
     </div>
-
-    <div class="pz-cell pz-c-your">
-      <ul>
-        <li>립 컬러 테스트</li>
-        <li>패션스타일링 추천 + 쥬얼리 추천</li>
-        <li>헤어 디자인 + 컬러 추천</li>
-        <li>아이브로우 디자인 + 컬러 추천</li>
-        <li>네일 디자인 + 컬러 추천</li>
-        <li>렌즈 디자인 + 컬러 추천</li>
-        <li>안경 디자인 + 컬러 추천</li>
-        <li>이미지에 어울리는 향수 추천</li>
-        <li>톤별 맞춤 가이드 제공</li>
-        <li>메이크업 파우치 진단</li>
-      </ul>
-    </div>
-
-    <div class="pz-cell pz-c-life">
-      <ul>
-        <li>얼굴 이목구비 골격 AI 정밀 분석</li>
-        <li><span class="pz-nb">얼굴형에 어울리는 메이크업 코칭</span> <span class="pz-nb">(치크 / 하이라이터 / 쉐딩)</span></li>
-        <li>체형 골격 AI 정밀 분석</li>
-        <li><span class="pz-nb">체형에 알맞는 패션 스타일링 코칭</span> <span class="pz-nb">(디자인 / 컬러 / 소재)</span></li>
-        <li>이미지메이킹 토탈 가이드 제공</li>
-      </ul>
+    <div class="pk-plus">+ 진단에 하나를 더할 수 있어요</div>
+    <div class="pk-pick">
+      <div class="pk-box pk-a">
+        <h4>메이크업 수업</h4>
+        <div class="pk-sub">내 색으로 배우는 110분</div>
+        <ul>
+          <li>얼굴 이목구비 분석</li>
+          <li><span class="pz-nb">대표원장 1:1</span> <span class="pz-nb">메이크업 수업 60분</span></li>
+          <li><span class="pz-nb">가장 고민되는 부분부터</span> <span class="pz-nb">맞춤 진행</span></li>
+          <li>립 컬러 테스트</li>
+        </ul>
+      </div>
+      <div class="pk-box pk-b">
+        <h4>골격·패션 AI 분석</h4>
+        <div class="pk-sub">나를 완성하는 110분</div>
+        <ul>
+          <li><span class="pz-nb">얼굴 이목구비 골격</span> <span class="pz-nb">AI 정밀 분석</span></li>
+          <li>체형 골격 AI 정밀 분석</li>
+          <li><span class="pz-nb">체형에 맞는</span> <span class="pz-nb">패션 스타일링 코칭</span></li>
+          <li><span class="pz-nb">1:1 맞춤 토탈 이미지</span> <span class="pz-nb">가이드 PDF</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 
@@ -468,48 +483,41 @@ body{background:#ddd;display:flex;justify-content:center;font-family:'Pretendard
       <div style="flex:1;min-width:0;"><div>얼굴 이목구비 골격 정밀 분석</div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;"><span>체형 골격 정밀 분석</span><em class="pz-opt-note" style="white-space:nowrap;font-size:12px;">PDF만 제공</em></div></div>
       <div class="pz-price">옵션 당 50,000원</div>
     </div>
-    <div class="pz-opt-row">
-      <div>뷰티전공 대학교수 대표원장 직강 <strong>‘메이크업 클래스’</strong></div>
-      <div class="pz-price pz-cls-price">
-        <span>1인 (80분)</span><span class="pz-was">180,000원</span><span class="pz-now">160,000원</span>
-        <span>2인 (110분)</span><span class="pz-was">320,000원</span><span class="pz-now">290,000원</span>
-      </div>
-    </div>
   </div>
 
   <!-- 컨설팅 가격 -->
-  <h2 class="pz-sec">컨설팅</h2>
+  <h2 class="pz-sec">퍼스널컬러 진단</h2>
   <table>
     <thead>
-      <tr><th>컨설팅</th><th>인원</th><th>소요시간(분)</th><th>가격</th></tr>
+      <tr><th>구성</th><th>인원</th><th>소요시간(분)</th><th>가격</th></tr>
     </thead>
     <tbody>
-      <tr class="pz-g-draw" data-g="DRAW">
-        <td rowspan="3" class="pz-grp">DRAW</td>
+      <tr class="pz-g-draw" data-g="진단">
+        <td rowspan="3" class="pz-grp pz-grp-ko">진단</td>
         <td data-l="인원">1인</td><td data-l="소요시간">50</td><td data-l="가격" class="pz-won">1인 12만원</td>
       </tr>
-      <tr class="pz-g-draw" data-g="DRAW"><td data-l="인원">2인</td><td data-l="소요시간">80</td><td data-l="가격" class="pz-won">1인 11.5만원</td></tr>
-      <tr class="pz-g-draw" data-g="DRAW"><td data-l="인원">3인</td><td data-l="소요시간">80</td><td data-l="가격" class="pz-won">1인 9.5만원</td></tr>
-      <tr class="pz-g-your pz-grp-start" data-g="YOUR">
-        <td rowspan="3" class="pz-grp">YOUR</td>
-        <td data-l="인원">1인</td><td data-l="소요시간">80</td><td data-l="가격" class="pz-won">1인 20만원</td>
-      </tr>
-      <tr class="pz-g-your" data-g="YOUR"><td data-l="인원">2인</td><td data-l="소요시간">110</td><td data-l="가격" class="pz-won">1인 18만원</td></tr>
-      <tr class="pz-g-your" data-g="YOUR"><td data-l="인원">3인</td><td data-l="소요시간">110</td><td data-l="가격" class="pz-won">1인 14만원</td></tr>
-      <tr class="pz-g-life pz-grp-start" data-g="LIFE">
-        <td rowspan="3" class="pz-grp">LIFE</td>
+      <tr class="pz-g-draw" data-g="진단"><td data-l="인원">2인</td><td data-l="소요시간">80</td><td data-l="가격" class="pz-won">1인 11만원</td></tr>
+      <tr class="pz-g-draw" data-g="진단"><td data-l="인원">3인</td><td data-l="소요시간">110</td><td data-l="가격" class="pz-won">1인 10만원</td></tr>
+      <tr class="pz-g-your pz-grp-start" data-g="진단+메이크업 수업">
+        <td rowspan="3" class="pz-grp pz-grp-ko">진단 +<br>메이크업 수업</td>
         <td data-l="인원">1인</td><td data-l="소요시간">110</td><td data-l="가격" class="pz-won">1인 30만원</td>
       </tr>
-      <tr class="pz-g-life" data-g="LIFE"><td data-l="인원">2인</td><td data-l="소요시간">140</td><td data-l="가격" class="pz-won">1인 28만원</td></tr>
-      <tr class="pz-g-life" data-g="LIFE"><td data-l="인원">3인</td><td data-l="소요시간">140</td><td data-l="가격" class="pz-won">1인 23만원</td></tr>
+      <tr class="pz-g-your" data-g="진단+메이크업 수업"><td data-l="인원">2인</td><td data-l="소요시간">140</td><td data-l="가격" class="pz-won">1인 28만원</td></tr>
+      <tr class="pz-g-your" data-g="진단+메이크업 수업"><td data-l="인원">3인</td><td data-l="소요시간">170</td><td data-l="가격" class="pz-won">1인 26만원</td></tr>
+      <tr class="pz-g-life pz-grp-start" data-g="진단+골격·패션 AI 분석">
+        <td rowspan="3" class="pz-grp pz-grp-ko">진단 +<br>골격·패션<br>AI 분석</td>
+        <td data-l="인원">1인</td><td data-l="소요시간">110</td><td data-l="가격" class="pz-won">1인 30만원</td>
+      </tr>
+      <tr class="pz-g-life" data-g="진단+골격·패션 AI 분석"><td data-l="인원">2인</td><td data-l="소요시간">140</td><td data-l="가격" class="pz-won">1인 28만원</td></tr>
+      <tr class="pz-g-life" data-g="진단+골격·패션 AI 분석"><td data-l="인원">3인</td><td data-l="소요시간">170</td><td data-l="가격" class="pz-won">1인 26만원</td></tr>
     </tbody>
   </table>
-  <p class="pz-note">※ 4인 이상 기업·단체 예약 및 미디어 협업은 별도 문의 바랍니다.</p>
+  <p class="pz-note">※ 한 분이 늘 때마다 소요시간이 30분씩 늘어납니다.<br>※ 4인 이상 기업·단체 예약 및 미디어 협업은 별도 문의 바랍니다.</p>
 
   <!-- AI결과지 예시 시작 -->
   <div class="ar-box">
-    <h2 class="pz-sec">LIFE에 포함된 AI 분석 결과지</h2>
-    <p class="ar-lead">사전 사진으로 미리 분석하고, 방문 당일 하나씩 설명해 드려요.</p>
+    <h2 class="pz-sec">골격·패션 AI 분석 결과지</h2>
+    <p class="ar-lead">대표원장의 논문과 진단 데이터로 설계한 자체 개발 AI 분석이에요. 사전 사진으로 미리 분석하고, 방문 당일 하나씩 설명해 드려요.</p>
     <img class="ar-img" src="/img/ai-report-cover.webp" width="860" height="1050" loading="lazy" decoding="async" alt="당신을 그리다 AI 분석 결과지 2종 샘플 - 얼굴 결과지와 체형 결과지 표지">
     <details class="ar-more">
       <summary>결과지 안쪽 미리보기</summary>
@@ -528,7 +536,7 @@ body{background:#ddd;display:flex;justify-content:center;font-family:'Pretendard
         <div style="flex:1;height:1px;background:var(--line);"></div>
       </div>
       <div style="padding:26px 24px 34px;">
-<div class="fq-wrap"><details class="fq-item"><summary>DRAW · YOUR · LIFE는 어떻게 다른가요?</summary><div class="fq-a"><div>뒤로 갈수록 앞 과정을 포함하는 구조입니다. <b>DRAW</b>는 12계절 드레이핑 진단과 색조 제품·패션 컬러 추천, 진단결과지와 컬러 카드까지. <b>YOUR</b>는 여기에 립 컬러 테스트, 패션 스타일링·쥬얼리, 헤어·아이브로우·네일 디자인, 렌즈·안경 디자인, 향수 추천과 메이크업 파우치 진단이 더해집니다. <b>LIFE</b>는 얼굴 골격과 체형 골격 AI 정밀 분석, 메이크업 코칭과 패션 스타일링 코칭까지 포함한 토탈 과정입니다.</div></div></details><details class="fq-item"><summary>퍼스널컬러 진단, 시간과 가격은 어떻게 되나요?</summary><div class="fq-a"><div>1인 기준 DRAW 50분 12만원, YOUR 80분 20만원, LIFE 110분 30만원입니다. 인원이 늘수록 1인당 금액이 내려가서 DRAW 3인은 1인 9.5만원입니다. 4인 이상 기업·단체 예약은 별도 문의 주세요. 인원별 표는 위 가격 안내에 정리해두었습니다.</div></div></details><details class="fq-item"><summary>2인 이상 함께 예약하면 어떻게 진행되나요?</summary><div class="fq-a"><div>같은 시간에 함께 진행되며 인원이 늘수록 1인당 금액이 내려갑니다. DRAW·YOUR·LIFE 모두 최대 3인까지 예약하실 수 있고, 4인 이상 기업·단체 예약은 별도 문의 주세요.</div></div></details><details class="fq-item"><summary>진단 결과는 어떤 형태로 받나요?</summary><div class="fq-a"><div>자체 제작한 진단 결과지와, 쇼핑할 때 들고 다니며 참고할 수 있는 컬러 카드를 드립니다. YOUR 컨설팅은 톤별 맞춤 가이드(PDF)를 추가로 보내드리고, LIFE 컨설팅은 이미지메이킹 토탈 가이드(PDF)까지 보내드립니다.</div></div></details><details class="fq-item"><summary>진단 전에 화장을 하고 가도 되나요?</summary><div class="fq-a"><div>정확한 진단을 위해 <b>노메이크업</b>으로 방문해 주셔야 합니다. 피부톤을 커버하는 톤업 선크림도 바르지 말아 주세요. 매장에서 화장을 지우실 경우 그 시간이 컨설팅 시간에 포함되니, 미리 지우고 오시면 진단에 온전히 쓰실 수 있습니다.</div></div></details><details class="fq-item"><summary>퍼스널컬러 진단, 어떤 곳에서 받아야 할까요?</summary><div class="fq-a"><div>퍼스널컬러는 천을 대보며 눈으로 비교하는 진단이라 진단자의 경험과 조명 환경에 따라 결과가 달라집니다. 진단 경력, 일정한 조명, 세분화된 기준(12계절 등), 결과지 제공 여부를 확인해보세요. 당신을 그리다는 2016년부터 2만 건 이상 진단한 미용예술학 박사 대표원장이 6500K 정밀 조명 아래 12계절 드레이핑으로 직접 진단합니다.</div></div></details><details class="fq-item"><summary>강서구 마곡 어디에 있나요? 예약은 어떻게 하나요?</summary><div class="fq-a"><div>서울 강서구 마곡중앙6로 21, 711호입니다. 네이버 예약으로 접수하며 평일 11:00~19:00, 주말·공휴일 11:00~17:00 운영합니다. 대표원장 대학 강의 일정에 따라 변동될 수 있습니다.</div></div></details></div>
+<div class="fq-wrap"><details class="fq-item"><summary>세 가지 구성은 어떻게 다른가요?</summary><div class="fq-a"><div><b>퍼스널컬러 진단</b>은 12계절 드레이핑 진단과 색조 제품·패션 컬러 추천, 진단결과지와 컬러 카드까지 드리는 기본 과정입니다. 여기에 하나를 더 고르실 수 있습니다. <b>진단 + 메이크업 수업</b>은 진단을 모두 받은 뒤 내 색으로 대표원장 1:1 메이크업 수업 60분을 진행합니다. <b>진단 + 골격·패션 AI 분석</b>은 얼굴과 체형 골격을 자체 개발 AI로 분석하고, 체형에 맞는 패션 스타일링 코칭과 1:1 맞춤 가이드(PDF)를 드립니다.</div></div></details><details class="fq-item"><summary>퍼스널컬러 진단, 시간과 가격은 어떻게 되나요?</summary><div class="fq-a"><div>1인 기준 퍼스널컬러 진단 50분 12만원, 진단 + 메이크업 수업 110분 30만원, 진단 + 골격·패션 AI 분석 110분 30만원입니다. 한 분이 늘 때마다 30분씩 길어지고 1인당 금액이 내려가서, 퍼스널컬러 진단 3인은 110분에 1인 10만원입니다. 4인 이상 기업·단체 예약은 별도 문의 주세요. 인원별 표는 위 가격 안내에 정리해두었습니다.</div></div></details><details class="fq-item"><summary>2인 이상 함께 예약하면 어떻게 진행되나요?</summary><div class="fq-a"><div>같은 시간에 함께 진행되며 한 분이 늘 때마다 소요시간이 30분씩 늘고 1인당 금액이 내려갑니다. 세 가지 구성 모두 최대 3인까지 예약하실 수 있고, 4인 이상 기업·단체 예약은 별도 문의 주세요.</div></div></details><details class="fq-item"><summary>진단 결과는 어떤 형태로 받나요?</summary><div class="fq-a"><div>자체 제작한 진단 결과지와, 쇼핑할 때 들고 다니며 참고할 수 있는 컬러 카드를 드립니다. 골격·패션 AI 분석을 선택하시면 얼굴·체형 분석 결과와 스타일링을 정리한 1:1 맞춤 가이드(PDF)를 추가로 보내드립니다.</div></div></details><details class="fq-item"><summary>진단 전에 화장을 하고 가도 되나요?</summary><div class="fq-a"><div>정확한 진단을 위해 <b>노메이크업</b>으로 방문해 주셔야 합니다. 피부톤을 커버하는 톤업 선크림도 바르지 말아 주세요. 매장에서 화장을 지우실 경우 그 시간이 컨설팅 시간에 포함되니, 미리 지우고 오시면 진단에 온전히 쓰실 수 있습니다.</div></div></details><details class="fq-item"><summary>퍼스널컬러 진단, 어떤 곳에서 받아야 할까요?</summary><div class="fq-a"><div>퍼스널컬러는 천을 대보며 눈으로 비교하는 진단이라 진단자의 경험과 조명 환경에 따라 결과가 달라집니다. 진단 경력, 일정한 조명, 세분화된 기준(12계절 등), 결과지 제공 여부를 확인해보세요. 당신을 그리다는 2016년부터 2만 건 이상 진단한 미용예술학 박사 대표원장이 6500K 정밀 조명 아래 12계절 드레이핑으로 직접 진단합니다.</div></div></details><details class="fq-item"><summary>강서구 마곡 어디에 있나요? 예약은 어떻게 하나요?</summary><div class="fq-a"><div>서울 강서구 마곡중앙6로 21, 711호입니다. 네이버 예약으로 접수하며 평일 11:00~19:00, 주말·공휴일 11:00~17:00 운영합니다. 대표원장 대학 강의 일정에 따라 변동될 수 있습니다.</div></div></details></div>
       </div>
       </section>
       <section class="tb-panel" id="wedding" role="tabpanel" aria-labelledby="tab-wedding" hidden>
@@ -684,10 +692,11 @@ body{background:#ddd;display:flex;justify-content:center;font-family:'Pretendard
     </thead>
     <tbody>
       <tr class="pz-g-draw" data-g="1Day">
-        <td rowspan="2" class="pz-grp">1Day</td>
+        <td rowspan="3" class="pz-grp">1Day</td>
         <td data-l="인원">1인</td><td data-l="소요시간">80</td><td data-l="가격" class="pz-won">1인 18만원</td>
       </tr>
       <tr class="pz-g-draw" data-g="1Day"><td data-l="인원">2인</td><td data-l="소요시간">110</td><td data-l="가격" class="pz-won">1인 16만원</td></tr>
+      <tr class="pz-g-draw" data-g="1Day"><td data-l="인원">3인</td><td data-l="소요시간">140</td><td data-l="가격" class="pz-won">1인 15만원</td></tr>
       <tr class="pz-g-your pz-grp-start" data-g="3Day">
         <td rowspan="2" class="pz-grp">3Day<small>1Day × 3회</small></td>
         <td data-l="인원">1인</td><td data-l="소요시간">80</td><td data-l="가격" class="pz-won">1인 16만원</td>
@@ -713,16 +722,7 @@ body{background:#ddd;display:flex;justify-content:center;font-family:'Pretendard
     </div>
   </div>
 
-  <div class="pz-opt" style="margin-top:0">
-    <h3>* 이미지 컨설팅과 함께 예약 시</h3>
-    <div class="pz-opt-row">
-      <div>뷰티전공 대학교수 대표원장 직강 <strong>‘메이크업 클래스’</strong></div>
-      <div class="pz-price pz-cls-price">
-        <span>1인 (80분)</span><span class="pz-was">180,000원</span><span class="pz-now">160,000원</span>
-        <span>2인 (110분)</span><span class="pz-was">320,000원</span><span class="pz-now">290,000원</span>
-      </div>
-    </div>
-  </div>
+  <p class="pz-note" style="margin-top:0">※ 퍼스널컬러 진단도 함께 받고 싶으시면 이미지 컨설팅의 <strong>‘진단 + 메이크업 수업’</strong>을 선택해 주세요.</p>
 </div>
 </div>
       </div>
@@ -732,7 +732,7 @@ body{background:#ddd;display:flex;justify-content:center;font-family:'Pretendard
         <div style="flex:1;height:1px;background:var(--line);"></div>
       </div>
       <div style="padding:26px 24px 34px;">
-<div class="fq-wrap"><details class="fq-item"><summary>메이크업 클래스에 이미지 컨설팅(퍼스널컬러 진단)도 포함되나요?</summary><div class="fq-a"><div>메이크업 클래스는 이미지 컨설팅과 별도 과정이라 퍼스널컬러 진단은 포함되지 않습니다. 이미지 컨설팅과 함께 예약하시면 메이크업 클래스 할인이 적용돼 두 가지를 같이 신청하시는 분이 가장 많습니다.</div></div></details><details class="fq-item"><summary>메이크업을 한 번도 해본 적 없는데 따라갈 수 있을까요?</summary><div class="fq-a"><div>걱정하지 않으셔도 됩니다. 브러쉬 고르는 법이나 기초 스킨케어처럼 아주 기초부터 수업할 수 있습니다. 대표원장은 대학에서 메이크업을 처음 배우는 신입생들도 가르치고 있어, 처음이신 분도 쉽게 이해하실 수 있도록 알려드립니다. 메이크업이 완전히 처음이시라면 세 번에 나눠 차근차근 배울 수 있는 3Day 과정을 추천드립니다.</div></div></details><details class="fq-item"><summary>수업 시간 안에 풀메이크업을 다 배울 수 있나요?</summary><div class="fq-a"><div>정해진 수업 시간 안에 풀메이크업을 모두 배우지 못할 수 있습니다. 실력과 배우는 속도가 사람마다 달라서 풀메이크업까지 마치는 분도 있고, 몇 가지만 배우고 가시는 분도 있습니다. 진도를 억지로 빼기보다 가장 큰 고민 1가지와 그다음 고민 1가지(메인 1 + 서브 1)를 제대로 익혀 가시는 것을 목표로 합니다. 고민 해결 후 시간이 남으면 원하시는 메이크업을 추가로 배웁니다.</div></div></details><details class="fq-item"><summary>한 번 수업으로 메이크업이 확 달라지나요?</summary><div class="fq-a"><div>메이크업은 기술이라 한 번의 수업으로 모든 게 완벽해지지는 않습니다. 수업 중에 100% 완성하려고 시간을 쓰다 보면 한두 가지만 하다 끝나기 쉬워서, 수업에서는 방법을 정확히 익히는 데 집중합니다. 배운 방법을 집에서 반복해 연습하시면 처음 배울 때보다 분명히 좋아집니다.</div></div></details><details class="fq-item"><summary>얼굴 분석용 사진을 꼭 찍어야 하나요?</summary><div class="fq-a"><div>아니요. 사진은 당신을 그리다 자체 제작 AI로 얼굴 비율과 이목구비 특징, 메이크업 보완점을 분석하는 목적으로만 사용하며, 분석이 끝나면 바로 삭제합니다. 그래도 부담스러우시면 말씀해 주세요. 촬영 없이 대표원장이 육안으로 분석해 똑같이 컨설팅해 드립니다.</div></div></details><details class="fq-item"><summary>분석 결과를 PDF로 받을 수 있나요?</summary><div class="fq-a"><div>수업 중에는 분석 결과를 간단히 보여드리며 설명해 드립니다. 분석 결과와 맞춤 솔루션을 정리한 PDF 결과지는 추가 옵션(50,000원)으로, 사진을 미리 보내주시면 분석해 PDF로 보내드립니다. LIFE 컨설팅의 얼굴 분석과 같은 내용을 PDF로만 받아보시는 서비스입니다.</div></div></details></div>
+<div class="fq-wrap"><details class="fq-item"><summary>메이크업 클래스에 이미지 컨설팅(퍼스널컬러 진단)도 포함되나요?</summary><div class="fq-a"><div>메이크업 클래스는 이미지 컨설팅과 별도 과정이라 퍼스널컬러 진단은 포함되지 않습니다. 색 진단도 함께 받고 싶으시면 이미지 컨설팅의 ‘진단 + 메이크업 수업’을 선택해 주세요. 진단을 받은 뒤 내 색으로 1:1 메이크업 수업을 이어서 진행합니다.</div></div></details><details class="fq-item"><summary>메이크업을 한 번도 해본 적 없는데 따라갈 수 있을까요?</summary><div class="fq-a"><div>걱정하지 않으셔도 됩니다. 브러쉬 고르는 법이나 기초 스킨케어처럼 아주 기초부터 수업할 수 있습니다. 대표원장은 대학에서 메이크업을 처음 배우는 신입생들도 가르치고 있어, 처음이신 분도 쉽게 이해하실 수 있도록 알려드립니다. 메이크업이 완전히 처음이시라면 세 번에 나눠 차근차근 배울 수 있는 3Day 과정을 추천드립니다.</div></div></details><details class="fq-item"><summary>수업 시간 안에 풀메이크업을 다 배울 수 있나요?</summary><div class="fq-a"><div>정해진 수업 시간 안에 풀메이크업을 모두 배우지 못할 수 있습니다. 실력과 배우는 속도가 사람마다 달라서 풀메이크업까지 마치는 분도 있고, 몇 가지만 배우고 가시는 분도 있습니다. 진도를 억지로 빼기보다 가장 큰 고민 1가지와 그다음 고민 1가지(메인 1 + 서브 1)를 제대로 익혀 가시는 것을 목표로 합니다. 고민 해결 후 시간이 남으면 원하시는 메이크업을 추가로 배웁니다.</div></div></details><details class="fq-item"><summary>한 번 수업으로 메이크업이 확 달라지나요?</summary><div class="fq-a"><div>메이크업은 기술이라 한 번의 수업으로 모든 게 완벽해지지는 않습니다. 수업 중에 100% 완성하려고 시간을 쓰다 보면 한두 가지만 하다 끝나기 쉬워서, 수업에서는 방법을 정확히 익히는 데 집중합니다. 배운 방법을 집에서 반복해 연습하시면 처음 배울 때보다 분명히 좋아집니다.</div></div></details><details class="fq-item"><summary>얼굴 분석용 사진을 꼭 찍어야 하나요?</summary><div class="fq-a"><div>아니요. 사진은 당신을 그리다 자체 제작 AI로 얼굴 비율과 이목구비 특징, 메이크업 보완점을 분석하는 목적으로만 사용하며, 분석이 끝나면 바로 삭제합니다. 그래도 부담스러우시면 말씀해 주세요. 촬영 없이 대표원장이 육안으로 분석해 똑같이 컨설팅해 드립니다.</div></div></details><details class="fq-item"><summary>분석 결과를 PDF로 받을 수 있나요?</summary><div class="fq-a"><div>수업 중에는 분석 결과를 간단히 보여드리며 설명해 드립니다. 분석 결과와 맞춤 솔루션을 정리한 PDF 결과지는 추가 옵션(50,000원)으로, 사진을 미리 보내주시면 분석해 PDF로 보내드립니다. LIFE 컨설팅의 얼굴 분석과 같은 내용을 PDF로만 받아보시는 서비스입니다.</div></div></details></div>
       </div>
       </section>
 
@@ -775,56 +775,56 @@ body{background:#ddd;display:flex;justify-content:center;font-family:'Pretendard
     "itemListElement": [
       {
         "@type": "Offer",
-        "name": "DRAW 컨설팅 (1인, 50분)",
+        "name": "퍼스널컬러 진단 (1인, 50분)",
         "price": "120000",
         "priceCurrency": "KRW"
       },
       {
         "@type": "Offer",
-        "name": "DRAW 컨설팅 (2인, 80분, 1인당)",
-        "price": "115000",
+        "name": "퍼스널컬러 진단 (2인, 80분, 1인당)",
+        "price": "110000",
         "priceCurrency": "KRW"
       },
       {
         "@type": "Offer",
-        "name": "DRAW 컨설팅 (3인, 80분, 1인당)",
-        "price": "95000",
+        "name": "퍼스널컬러 진단 (3인, 110분, 1인당)",
+        "price": "100000",
         "priceCurrency": "KRW"
       },
       {
         "@type": "Offer",
-        "name": "YOUR 컨설팅 (1인, 80분)",
-        "price": "200000",
-        "priceCurrency": "KRW"
-      },
-      {
-        "@type": "Offer",
-        "name": "YOUR 컨설팅 (2인, 110분, 1인당)",
-        "price": "180000",
-        "priceCurrency": "KRW"
-      },
-      {
-        "@type": "Offer",
-        "name": "YOUR 컨설팅 (3인, 110분, 1인당)",
-        "price": "140000",
-        "priceCurrency": "KRW"
-      },
-      {
-        "@type": "Offer",
-        "name": "LIFE 컨설팅 (1인, 110분)",
+        "name": "퍼스널컬러 진단 + 메이크업 수업 (1인, 110분)",
         "price": "300000",
         "priceCurrency": "KRW"
       },
       {
         "@type": "Offer",
-        "name": "LIFE 컨설팅 (2인, 140분, 1인당)",
+        "name": "퍼스널컬러 진단 + 메이크업 수업 (2인, 140분, 1인당)",
         "price": "280000",
         "priceCurrency": "KRW"
       },
       {
         "@type": "Offer",
-        "name": "LIFE 컨설팅 (3인, 140분, 1인당)",
-        "price": "230000",
+        "name": "퍼스널컬러 진단 + 메이크업 수업 (3인, 170분, 1인당)",
+        "price": "260000",
+        "priceCurrency": "KRW"
+      },
+      {
+        "@type": "Offer",
+        "name": "퍼스널컬러 진단 + 골격·패션 AI 분석 (1인, 110분)",
+        "price": "300000",
+        "priceCurrency": "KRW"
+      },
+      {
+        "@type": "Offer",
+        "name": "퍼스널컬러 진단 + 골격·패션 AI 분석 (2인, 140분, 1인당)",
+        "price": "280000",
+        "priceCurrency": "KRW"
+      },
+      {
+        "@type": "Offer",
+        "name": "퍼스널컬러 진단 + 골격·패션 AI 분석 (3인, 170분, 1인당)",
+        "price": "260000",
         "priceCurrency": "KRW"
       },
       {
@@ -843,6 +843,18 @@ body{background:#ddd;display:flex;justify-content:center;font-family:'Pretendard
         "@type": "Offer",
         "name": "메이크업 클래스 1Day (1인, 80분)",
         "price": "180000",
+        "priceCurrency": "KRW"
+      },
+      {
+        "@type": "Offer",
+        "name": "메이크업 클래스 1Day (2인, 110분, 1인당)",
+        "price": "160000",
+        "priceCurrency": "KRW"
+      },
+      {
+        "@type": "Offer",
+        "name": "메이크업 클래스 1Day (3인, 140분, 1인당)",
+        "price": "150000",
         "priceCurrency": "KRW"
       },
       {
@@ -909,10 +921,10 @@ body{background:#ddd;display:flex;justify-content:center;font-family:'Pretendard
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "DRAW · YOUR · LIFE는 어떻게 다른가요?",
+      "name": "세 가지 구성은 어떻게 다른가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "뒤로 갈수록 앞 과정을 포함하는 구조입니다. DRAW는 12계절 드레이핑 진단과 색조 제품·패션 컬러 추천, 진단결과지와 컬러 카드까지. YOUR는 여기에 립 컬러 테스트, 패션 스타일링·쥬얼리, 헤어·아이브로우·네일 디자인, 렌즈·안경 디자인, 향수 추천과 메이크업 파우치 진단이 더해집니다. LIFE는 얼굴 골격과 체형 골격 AI 정밀 분석, 메이크업 코칭과 패션 스타일링 코칭까지 포함한 토탈 과정입니다."
+        "text": "퍼스널컬러 진단은 12계절 드레이핑 진단과 색조 제품·패션 컬러 추천, 진단결과지와 컬러 카드까지 드리는 기본 과정입니다. 여기에 하나를 더 고르실 수 있습니다. 진단 + 메이크업 수업은 진단을 모두 받은 뒤 내 색으로 대표원장 1:1 메이크업 수업 60분을 진행합니다. 진단 + 골격·패션 AI 분석은 얼굴과 체형 골격을 자체 개발 AI로 분석하고, 체형에 맞는 패션 스타일링 코칭과 1:1 맞춤 가이드(PDF)를 드립니다."
       }
     },
     {
@@ -920,7 +932,7 @@ body{background:#ddd;display:flex;justify-content:center;font-family:'Pretendard
       "name": "퍼스널컬러 진단, 시간과 가격은 어떻게 되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "1인 기준 DRAW 50분 12만원, YOUR 80분 20만원, LIFE 110분 30만원입니다. 인원이 늘수록 1인당 금액이 내려가서 DRAW 3인은 1인 9.5만원입니다. 4인 이상 기업·단체 예약은 별도 문의 주세요. 인원별 표는 위 가격 안내에 정리해두었습니다."
+        "text": "1인 기준 퍼스널컬러 진단 50분 12만원, 진단 + 메이크업 수업 110분 30만원, 진단 + 골격·패션 AI 분석 110분 30만원입니다. 한 분이 늘 때마다 30분씩 길어지고 1인당 금액이 내려가서, 퍼스널컬러 진단 3인은 110분에 1인 10만원입니다. 4인 이상 기업·단체 예약은 별도 문의 주세요. 인원별 표는 위 가격 안내에 정리해두었습니다."
       }
     },
     {
@@ -928,7 +940,7 @@ body{background:#ddd;display:flex;justify-content:center;font-family:'Pretendard
       "name": "2인 이상 함께 예약하면 어떻게 진행되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "같은 시간에 함께 진행되며 인원이 늘수록 1인당 금액이 내려갑니다. DRAW·YOUR·LIFE 모두 최대 3인까지 예약하실 수 있고, 4인 이상 기업·단체 예약은 별도 문의 주세요."
+        "text": "같은 시간에 함께 진행되며 한 분이 늘 때마다 소요시간이 30분씩 늘고 1인당 금액이 내려갑니다. 세 가지 구성 모두 최대 3인까지 예약하실 수 있고, 4인 이상 기업·단체 예약은 별도 문의 주세요."
       }
     },
     {
@@ -944,7 +956,7 @@ body{background:#ddd;display:flex;justify-content:center;font-family:'Pretendard
       "name": "진단 결과는 어떤 형태로 받나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "자체 제작한 진단 결과지와, 쇼핑할 때 들고 다니며 참고할 수 있는 컬러 카드를 드립니다. YOUR 컨설팅은 톤별 맞춤 가이드(PDF)를 추가로 보내드리고, LIFE 컨설팅은 이미지메이킹 토탈 가이드(PDF)까지 보내드립니다."
+        "text": "자체 제작한 진단 결과지와, 쇼핑할 때 들고 다니며 참고할 수 있는 컬러 카드를 드립니다. 골격·패션 AI 분석을 선택하시면 얼굴·체형 분석 결과와 스타일링을 정리한 1:1 맞춤 가이드(PDF)를 추가로 보내드립니다."
       }
     },
     {
@@ -960,7 +972,7 @@ body{background:#ddd;display:flex;justify-content:center;font-family:'Pretendard
       "name": "메이크업 클래스에 이미지 컨설팅(퍼스널컬러 진단)도 포함되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "메이크업 클래스는 이미지 컨설팅과 별도 과정이라 퍼스널컬러 진단은 포함되지 않습니다. 이미지 컨설팅과 함께 예약하시면 메이크업 클래스 할인이 적용돼 두 가지를 같이 신청하시는 분이 가장 많습니다."
+        "text": "메이크업 클래스는 이미지 컨설팅과 별도 과정이라 퍼스널컬러 진단은 포함되지 않습니다. 색 진단도 함께 받고 싶으시면 이미지 컨설팅의 ‘진단 + 메이크업 수업’을 선택해 주세요. 진단을 받은 뒤 내 색으로 1:1 메이크업 수업을 이어서 진행합니다."
       }
     },
     {
