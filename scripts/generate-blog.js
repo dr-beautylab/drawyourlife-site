@@ -67,8 +67,8 @@ async function callClaude(config, topic) {
 - 출처 없는 통계·비율·퍼센트, 존재하지 않는 논문·기관·연구 인용
 - 주제에 의료적 판단이 필요한 부분이 있으면 그 부분은 빼고, 미용·디자인·관리 정보만 다룬다.
 
-- 업체 운영 방식(하루 3명 한정, 100% 예약제)과 대표원장 이력은 글 아래 고정 문구에 자동으로 들어가므로 본문에서 다시 쓰지 않는다.
-- 시술 후 경과 기간(딱지, 리터치 시기 등) 숫자는 주제가 시술 후 관리일 때만 쓴다. 다른 주제에서는 반복하지 않는다.
+- 대표원장 이력은 글 아래 고정 문구에 자동으로 들어가므로 본문에서 길게 다시 쓰지 않는다.
+- 메이크업·골격을 다룰 때는 퍼스널컬러 진단과 어떻게 이어지는지를 함께 설명한다.
 
 업체 정보:
 ${config.businessInfo}
@@ -223,7 +223,8 @@ function buildPostHTML(config, post, dateStr, others) {
       name: config.authorName || config.siteName,
       jobTitle: '대표원장 · 미용예술학 박사 · 뷰티전공 대학교수',
       description: config.authorLine || undefined,
-      url: base + '/',
+      '@id': base + '/#director',
+      url: base + '/director/',
       worksFor: { '@type': 'Organization', name: config.siteName, url: base + '/' }
     },
     publisher: { '@type': 'Organization', name: config.siteName,
@@ -294,7 +295,7 @@ th{background:${t.panel};font-weight:600;}
 <h1>${esc(post.title)}</h1>
 <div class="date">${dateStr} · ${esc(config.siteName)}</div>
 ${post.bodyHtml}
-<div class="author"><b>글쓴이 · ${esc(config.authorName || config.siteName)}</b><br>${esc(config.authorLine || '')}</div>
+<div class="author"><b>글쓴이 · ${esc(config.authorName || config.siteName)}</b><br>${esc(config.authorLine || '')}<br><a href="/director/" style="color:inherit;">대표원장 소개</a></div>
 <div class="cta">
   <strong>${esc(config.siteName)}</strong>
   <p>${esc(config.ctaText || '상담과 예약은 네이버 예약으로 받고 있습니다.')}</p>
@@ -358,6 +359,7 @@ function updateSitemap(config, posts) {
     { loc: `${base}/`, mod: today },
     { loc: `${base}/blog/`, mod: today },
     { loc: `${base}/wedding/`, mod: today },
+    { loc: `${base}/director/`, mod: today },
     { loc: `${base}/en/`, mod: today },
     { loc: `${base}/ja/`, mod: today },
     { loc: `${base}/zh/`, mod: today },
