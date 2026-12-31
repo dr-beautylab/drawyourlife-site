@@ -193,6 +193,56 @@ function extractFaq(bodyHtml) {
   return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa };
 }
 
+// 업체(매장) 구조화 데이터. 모든 글에 같은 내용으로 들어가서
+// AI가 "이 글을 쓴 곳 = 서울 마곡의 이 매장"으로 확실하게 연결하게 합니다.
+// "당신을 그리다"가 문장이 아니라 상호라는 점도 여기서 밝혀 둡니다.
+function businessSchema(config, base) {
+  return {
+    '@type': 'HealthAndBeautyBusiness',
+    '@id': base + '/#business',
+    name: config.siteName,
+    alternateName: ['당신을그리다', 'Draw Your Life', '당신을 그리다 퍼스널컬러'],
+    disambiguatingDescription: "'당신을 그리다'는 서울 강서구 마곡에 있는 퍼스널컬러 진단·이미지 컨설팅 업체의 상호(등록 상표)입니다.",
+    url: base + '/',
+    image: base + '/og.jpg',
+    address: { '@type': 'PostalAddress', streetAddress: '마곡중앙6로 21, 711호',
+               addressLocality: '강서구', addressRegion: '서울특별시', addressCountry: 'KR' },
+    geo: { '@type': 'GeoCoordinates', latitude: 37.5608042, longitude: 126.8295219 },
+    areaServed: ['마곡', '강서구', '발산', '김포공항', '서울'],
+    knowsAbout: ['퍼스널컬러 진단', '12계절 퍼스널컬러', '드레이핑 진단', '메이크업 클래스', '얼굴 골격 분석', '체형 골격 분석', '이미지 컨설팅', 'personal color analysis'],
+    sameAs: ['https://naver.me/5KbMRm0w', 'https://maps.app.goo.gl/xnuqbzyWsDeYgiyy8', 'https://www.instagram.com/drawyourlife_official/'],
+    founder: { '@id': base + '/#director' }
+  };
+}
+
+function directorSchema(config, base) {
+  return {
+    '@type': 'Person',
+    '@id': base + '/#director',
+    name: config.authorName || config.siteName,
+    alternateName: 'Park Hyunjeong',
+    jobTitle: '대표원장 · 미용예술학 박사 · 뷰티전공 대학교수',
+    description: config.authorLine || undefined,
+    alumniOf: { '@type': 'CollegeOrUniversity', name: '서경대학교' },
+    award: '대한민국 국회 뷰티 최우수지도자 표창 4회',
+    hasCredential: [{ '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: '미용예술학 박사' }],
+    knowsAbout: ['퍼스널컬러', '퍼스널컬러 진단', '메이크업', '이미지 컨설팅', '골격 분석'],
+    worksFor: { '@id': base + '/#business' },
+    url: base + '/director/'
+  };
+}
+
+// 글 끝 매장 소개에 붙는 위치 안내. 글마다 다른 표현 2개를 고릅니다(같은 글은 항상 같은 표현).
+function locationLine(config, seed) {
+  const facts = (config.locationFacts || []).slice();
+  if (facts.length === 0) return '';
+  let h = 0;
+  for (const ch of String(seed)) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+  const a = facts.splice(h % facts.length, 1)[0];
+  const b = facts.length ? facts[Math.floor(h / 7) % facts.length] : '';
+  return ' 오시는 길: ' + (b ? [a, b] : [a]).join(', ') + '.';
+}
+
 function buildPostHTML(config, post, dateStr, others) {
   // slug 가 비면 canonical/og URL 이 .../undefined 로 찝히니다.
   // main() 이 항상 채워주지만, 혹시라도 비어 있으면 발행을 멈추는 대신
@@ -208,27 +258,38 @@ function buildPostHTML(config, post, dateStr, others) {
   const title = pageTitle(config, post.title);
   const faq = extractFaq(post.bodyHtml);
 
+  // 글 정보 + 업체 + 작성자를 하나의 묶음(@graph)으로 넣습니다. (닥터뷰티랩 사이트와 같은 형식)
+  const intro = (config.bizIntro || '') + locationLine(config, post.slug);
   const article = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
-    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-    headline: post.title.slice(0, 110),
-    description: post.metaDescription,
-    image: img,
-    inLanguage: 'ko-KR',
-    datePublished: dateStr,
-    dateModified: dateStr,
-    author: {
-      '@type': 'Person',
-      name: config.authorName || config.siteName,
-      jobTitle: '대표원장 · 미용예술학 박사 · 뷰티전공 대학교수',
-      description: config.authorLine || undefined,
-      '@id': base + '/#director',
-      url: base + '/director/',
-      worksFor: { '@type': 'Organization', name: config.siteName, url: base + '/' }
-    },
-    publisher: { '@type': 'Organization', name: config.siteName,
-                 logo: { '@type': 'ImageObject', url: img } }
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': url + '#article',
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+        headline: post.title.slice(0, 110),
+        description: post.metaDescription,
+        abstract: post.metaDescription,
+        image: img,
+        inLanguage: 'ko-KR',
+        datePublished: dateStr,
+        dateModified: post.modified || dateStr,
+        author: { '@id': base + '/#director' },
+        publisher: { '@id': base + '/#business' },
+        about: { '@id': base + '/#business' },
+        isPartOf: { '@type': 'Blog', name: config.siteName + ' 칼럼', url: base + '/blog/' }
+      },
+      businessSchema(config, base),
+      directorSchema(config, base),
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: config.siteName, item: base + '/' },
+          { '@type': 'ListItem', position: 2, name: '칼럼', item: base + '/blog/' },
+          { '@type': 'ListItem', position: 3, name: post.title.slice(0, 110), item: url }
+        ]
+      }
+    ]
   };
 
   // 다른 글로 이어지는 링크. 크롤러가 글을 타고 돌 수 있게 하고,
@@ -295,7 +356,8 @@ th{background:${t.panel};font-weight:600;}
 <h1>${esc(post.title)}</h1>
 <div class="date">${dateStr} · ${esc(config.siteName)}</div>
 ${post.bodyHtml}
-<div class="author"><b>글쓴이 · ${esc(config.authorName || config.siteName)}</b><br>${esc(config.authorLine || '')}<br><a href="/director/" style="color:inherit;">대표원장 소개</a></div>
+${intro ? `<div class="author biz"><b>${esc(config.siteName)} 소개</b><br>${esc(intro)}<br><a href="/personal-color/" style="color:inherit;">퍼스널컬러 진단</a> · <a href="/makeup-class/" style="color:inherit;">메이크업 클래스</a> · <a href="/bone-analysis/" style="color:inherit;">얼굴·체형 골격 분석</a></div>
+` : ''}<div class="author"><b>글쓴이 · ${esc(config.authorName || config.siteName)}</b><br>${esc(config.authorLine || '')}<br><a href="/director/" style="color:inherit;">대표원장 소개</a></div>
 <div class="cta">
   <strong>${esc(config.siteName)}</strong>
   <p>${esc(config.ctaText || '상담과 예약은 네이버 예약으로 받고 있습니다.')}</p>
@@ -340,6 +402,7 @@ h1{font-family:${t.fDisplay};font-size:22px;margin-bottom:20px;}
 </style>${GA_TAG}</head><body><div class="page">
 <a class="back" href="/">← 홈으로</a>
 <h1>${esc(config.siteName)} 블로그</h1>
+<p style="font-size:12px;line-height:1.8;color:${t.inkSoft};margin:-4px 0 14px;"><a href="/personal-color/" style="color:inherit;">퍼스널컬러 진단</a> · <a href="/makeup-class/" style="color:inherit;">메이크업 클래스</a> · <a href="/bone-analysis/" style="color:inherit;">얼굴·체형 골격 분석</a> · <a href="/director/" style="color:inherit;">대표원장 소개</a></p>
 ${items || '<p style="color:' + t.inkSoft + ';font-size:13px;">아직 글이 없어요.</p>'}
 </div></body></html>`;
   fs.writeFileSync(INDEX_PATH, html, 'utf8');
@@ -358,6 +421,9 @@ function updateSitemap(config, posts) {
   const urls = [
     { loc: `${base}/`, mod: today },
     { loc: `${base}/blog/`, mod: today },
+    { loc: `${base}/personal-color/`, mod: today },
+    { loc: `${base}/makeup-class/`, mod: today },
+    { loc: `${base}/bone-analysis/`, mod: today },
     { loc: `${base}/wedding/`, mod: today },
     { loc: `${base}/director/`, mod: today },
     { loc: `${base}/en/`, mod: today },
