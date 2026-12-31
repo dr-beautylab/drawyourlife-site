@@ -1,1 +1,6 @@
 https://www.drawyourlife.co.kr/*  https://drawyourlife.co.kr/:splat  301!
+/scripts/* / 302
+/i18n/* / 302
+/.github/* / 302
+/blog/config.json / 302
+/blog/used-topics.json / 302
